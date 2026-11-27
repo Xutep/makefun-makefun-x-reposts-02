@@ -60,6 +60,20 @@ function validatePosts(raw: string): string[] {
   return posts as string[];
 }
 
+// Write the raw source text to the output directory and read it back to
+// confirm the copy is byte for byte identical to the source. Returns the
+// path that was written.
+function writeOutput(raw: string, outDir: string): string {
+  mkdirSync(outDir, { recursive: true });
+  const outPath = join(outDir, SOURCE_NAME);
+  writeFileSync(outPath, raw, "utf8");
+  // Read back what was written and confirm it matches the source byte for byte.
+  if (readFileSync(outPath, "utf8") !== raw) {
+    fail(`output at ${outPath} does not match ${SOURCE_NAME}`);
+  }
+  return outPath;
+}
+
 function main(): void {
   const sourcePath = join(REPO_ROOT, SOURCE_NAME);
   let raw: string;
@@ -72,13 +86,7 @@ function main(): void {
   const posts = validatePosts(raw);
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const outPath = join(outDir, SOURCE_NAME);
-  writeFileSync(outPath, raw, "utf8");
-  // Read back what was written and confirm it matches the source byte for byte.
-  if (readFileSync(outPath, "utf8") !== raw) {
-    fail(`output at ${outPath} does not match ${SOURCE_NAME}`);
-  }
+  const outPath = writeOutput(raw, outDir);
   console.log(`main.ts: copied ${SOURCE_NAME} (${posts.length} post(s)) to ${outPath}`);
 }
 
