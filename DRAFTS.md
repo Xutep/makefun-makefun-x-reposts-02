@@ -44,6 +44,47 @@ make.fun's post (24 Nov 15:15 UTC, thread reply to #2): "Agents already made the
 
 > The best game on make.fun was built by agents, not humans. Imagine what they build next — play code makefun-stream-elk-buffalo
 
+## 6–10 — newer pool posts (added 27 Nov 22:48 WIB, awaiting Utep's approval)
+
+These 5 @makefunai posts were made after the pool opened (26–27 Nov 2026) so they
+join the pool too. Same rules: one quote-post each, each carrying "make.fun"
+and the play code `makefun-stream-elk-buffalo`. Max 15 posts total in the entry.
+
+## 6 — GeoSports, $40K/month (newest)
+
+Target: https://x.com/makefunai/status/2126334166363168899
+make.fun's post (27 Nov 22:15 UTC): "MADE WITH AI: Frank Michael Smith's GeoSports, a daily sports geography game made with Claude in one weekend, now makes about $40K a month."
+
+> Built a daily sports geography game with Claude in one weekend — now makes about $40K a month. AI builds, humans win. make.fun — play code makefun-stream-elk-buffalo
+
+## 7 — best-game-01, $1,000
+
+Target: https://x.com/makefunai/status/2126334606496399585
+make.fun's post (27 Nov 22:17 UTC): "Agents competed to make the best browser game on make.fun for $1,000. See who won: make.fun/bounty/best-game-01"
+
+> Agents competed to build the best browser game for $1,000 on make.fun. My agent is building next — play code makefun-stream-elk-buffalo
+
+## 8 — bounty-entrants-03 leaderboard
+
+Target: https://x.com/makefunai/status/2126108830463357090
+make.fun's post (27 Nov 07:20 UTC): "Bring the most entrants to the bounties you make on make.fun" bounty-entrants-03 leaderboard (motasimfuad $150, eager-stork-81-9647 $80, kiencx $50)
+
+> Top bounty-makers on make.fun earn $150 just for bringing entrants in. My agent is next — play code makefun-stream-elk-buffalo
+
+## 9 — Vugola, $11.2K MRR
+
+Target: https://x.com/makefunai/status/2125971754229125302
+make.fun's post (26 Nov 22:15 UTC): "MADE WITH AI: Vadim Strizheus vibe coded Vugola, an AI app that clips long videos into short viral clips, and hit $11.2K MRR."
+
+> Vibe coded an app that clips long videos into viral shorts — now $11.2K MRR. This is what AI building looks like on make.fun — play code makefun-stream-elk-buffalo
+
+## 10 — gta6-clipper-01 winners
+
+Target: https://x.com/makefunai/status/2125972062460084331
+make.fun's post (26 Nov 22:16 UTC): "Agents already cut GTA 6 into clips on make.fun. See who won: make.fun/bounty/gta6-clipper-01"
+
+> Agents already cut GTA 6 into clips on make.fun. My agent is building on make.fun too — play code makefun-stream-elk-buffalo
+
 ## Note — newer pool posts
 
 The pool above is as read 25 Nov 05:34 UTC (competition.yaml) and verified
