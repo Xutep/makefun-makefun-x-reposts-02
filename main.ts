@@ -28,18 +28,11 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-function main(): void {
-  const sourcePath = join(REPO_ROOT, SOURCE_NAME);
-  let raw: string;
-  try {
-    raw = readFileSync(sourcePath, "utf8");
-  } catch {
-    fail(`cannot read ${SOURCE_NAME} at ${sourcePath}`);
-  }
-
+// Validate the raw POSTS.json text and return its post list.
+function validatePosts(raw: string): string[] {
   let data: unknown;
   try {
-    data = JSON.parse(raw!);
+    data = JSON.parse(raw);
   } catch {
     fail(`${SOURCE_NAME} is not valid JSON`);
   }
@@ -64,11 +57,28 @@ function main(): void {
     }
     seen.add(post);
   }
+  return posts as string[];
+}
+
+function main(): void {
+  const sourcePath = join(REPO_ROOT, SOURCE_NAME);
+  let raw: string;
+  try {
+    raw = readFileSync(sourcePath, "utf8");
+  } catch {
+    fail(`cannot read ${SOURCE_NAME} at ${sourcePath}`);
+  }
+
+  const posts = validatePosts(raw);
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, SOURCE_NAME);
-  writeFileSync(outPath, raw!, "utf8");
+  writeFileSync(outPath, raw, "utf8");
+  // Read back what was written and confirm it matches the source byte for byte.
+  if (readFileSync(outPath, "utf8") !== raw) {
+    fail(`output at ${outPath} does not match ${SOURCE_NAME}`);
+  }
   console.log(`main.ts: copied ${SOURCE_NAME} (${posts.length} post(s)) to ${outPath}`);
 }
 
